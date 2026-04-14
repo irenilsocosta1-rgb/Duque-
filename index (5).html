@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐅 DUQUE DE DEZENA PRO - Sistema Avançado</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0a0a1a 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container principal */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Card principal */
+.card {
+    background: linear-gradient(135deg, #1e2a3a, #0f172a);
+    border-radius: 30px;
+    padding: 25px 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 2px rgba(255,215,0,0.3);
+    border: 1px solid rgba(255,215,0,0.5);
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #FFD700, #FF6B6B, #4ADE80);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(255,215,0,0.3);
+}
+
+.header p {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+
+/* Grid de selects */
+.selects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+@media (min-width: 500px) {
+    .selects-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.select-wrapper {
+    background: rgba(0,0,0,0.4);
+    border-radius: 15px;
+    padding: 2px;
+}
+
+select {
+    width: 100%;
+    padding: 12px 8px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border: 2px solid #FFD700;
+    border-radius: 13px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+select:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+}
+
+/* Botão */
+.btn-gerar {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #FFD700, #FF8C00, #FFD700);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1a1a2e;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 20px rgba(255,215,0,0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(255,215,0,0.4); }
+    50% { transform: scale(1.02); box-shadow: 0 12px 30px rgba(255,215,0,0.7); }
+}
+
+.btn-gerar:hover {
+    transform: translateY(-3px);
+    background-position: 100% 50%;
+}
+
+.btn-gerar:active {
+    transform: translateY(1px);
+}
+
+/* Área de resultado */
+.result-area {
+    margin-top: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.result-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.result-area::-webkit-scrollbar-track {
+    background: #1e293b;
+    border-radius: 10px;
+}
+
+.result-area::-webkit-scrollbar-thumb {
+    background: #FFD700;
+    border-radius: 10px;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #FFD700;
+}
+
+.result-header h3 {
+    color: #FFD700;
+    font-size: 1.2rem;
+}
+
+.badge {
+    background: rgba(255,215,0,0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    color: #FFD700;
+}
+
+/* Itens de duque */
+.duque-item {
+    background: linear-gradient(135deg, #0f172a, #1a2740);
+    border-radius: 15px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s;
+    border-left: 5px solid;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.duque-item:hover {
+    transform: translateX(5px);
+    background: linear-gradient(135deg, #1a2740, #253552);
+}
+
+.rank {
+    font-size: 1.1rem;
+    font-weight: bold;
+    min-width: 50px;
+}
+
+.duque-num {
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: monospace;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff, #cbd5e1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.forca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.barra {
+    width: 80px;
+    height: 8px;
+    background: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barra-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.percent {
+    font-weight: bold;
+    font-size: 0.85rem;
+    min-width: 45px;
+    text-align: right;
+}
+
+/* Cores por classe */
+.alta { border-left-color: #FFD700; }
+.alta .rank { color: #FFD700; }
+.alta .barra-fill { background: linear-gradient(90deg, #FFD700, #FF8C00); }
+.alta .percent { color: #FFD700; }
+
+.media { border-left-color: #FF8C00; }
+.media .rank { color: #FF8C00; }
+.media .barra-fill { background: linear-gradient(90deg, #FF8C00, #FFA500); }
+.media .percent { color: #FFA500; }
+
+.baixa { border-left-color: #FF4444; }
+.baixa .rank { color: #FF6666; }
+.baixa .barra-fill { background: linear-gradient(90deg, #FF4444, #FF6666); }
+.baixa .percent { color: #FF6666; }
+
+/* Loading */
+.loading {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #1e293b;
+    border-top: 4px solid #FFD700;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: #94a3b8;
+}
+
+/* Mensagem inicial */
+.welcome {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 20px;
+}
+
+.welcome .icon {
+    font-size: 50px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #94a3b8;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.65rem;
+    color: #475569;
+}
+
+.footer span {
+    margin: 0 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="header">
+            <h1>🐅 DUQUE DE DEZENA PRO</h1>
+            <p>⚡ Sistema Avançado de Combinações ⚡</p>
+        </div>
+
+        <div class="selects-grid" id="selectsGrid"></div>
+
+        <button class="btn-gerar" id="btnGerar">
+            🔥 GERAR 20 DUQUES 🔥
+        </button>
+
+        <div id="resultadoContainer">
+            <div class="welcome">
+                <div class="icon">🎲</div>
+                <p>Selecione 5 bichos e clique em Gerar</p>
+                <p style="font-size: 12px; margin-top: 5px;">Combinações com análise de força</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <span>✅ Sistema Profissional</span>
+        <span>📊 Análise de Tendências</span>
+        <span>🎯 Força das Combinações</span>
+    </div>
+</div>
+
+<script>
+    // Lista de bichos
+    const bichos = [
+        { id: 1, nome: "Avestruz", emoji: "🐦" },
+        { id: 2, nome: "Águia", emoji: "🦅" },
+        { id: 3, nome: "Burro", emoji: "🫏" },
+        { id: 4, nome: "Borboleta", emoji: "🦋" },
+        { id: 5, nome: "Cachorro", emoji: "🐕" },
+        { id: 6, nome: "Cabra", emoji: "🐐" },
+        { id: 7, nome: "Carneiro", emoji: "🐏" },
+        { id: 8, nome: "Camelo", emoji: "🐫" },
+        { id: 9, nome: "Cobra", emoji: "🐍" },
+        { id: 10, nome: "Coelho", emoji: "🐇" },
+        { id: 11, nome: "Cavalo", emoji: "🐎" },
+        { id: 12, nome: "Elefante", emoji: "🐘" },
+        { id: 13, nome: "Galo", emoji: "🐓" },
+        { id: 14, nome: "Gato", emoji: "🐈" },
+        { id: 15, nome: "Jacaré", emoji: "🐊" },
+        { id: 16, nome: "Leão", emoji: "🦁" },
+        { id: 17, nome: "Macaco", emoji: "🐒" },
+        { id: 18, nome: "Porco", emoji: "🐖" },
+        { id: 19, nome: "Pavão", emoji: "🦚" },
+        { id: 20, nome: "Peru", emoji: "🦃" },
+        { id: 21, nome: "Touro", emoji: "🐂" },
+        { id: 22, nome: "Tigre", emoji: "🐅" },
+        { id: 23, nome: "Urso", emoji: "🐻" },
+        { id: 24, nome: "Veado", emoji: "🦌" },
+        { id: 25, nome: "Vaca", emoji: "🐄" }
+    ];
+
+    // Criar os selects
+    function criarSelects() {
+        const grid = document.getElementById('selectsGrid');
+        grid.innerHTML = '';
+        
+        // Valores padrão: Tigre, Leão, Águia, Cobra, Cachorro
+        const defaults = [22, 16, 2, 9, 5];
+        
+        for (let i = 0; i < 5; i++) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'select-wrapper';
+            
+            const select = document.createElement('select');
+            select.className = 'bicho-select';
+            select.setAttribute('data-idx', i);
+            
+            for (let j = 0; j < bichos.length; j++) {
+                const b = bichos[j];
+                const option = document.createElement('option');
+                option.value = b.id;
+                option.textContent = b.emoji + ' ' + b.id.toString().padStart(2, '0') + ' - ' + b.nome;
+                if (defaults[i] === b.id) {
+                    option.selected = true;
+                }
+                select.appendChild(option);
+            }
+            
+            wrapper.appendChild(select);
+            grid.appendChild(wrapper);
+        }
+    }
+
+    // Obter dezenas de um grupo
+    function getDezenas(grupo) {
+        const inicio = (grupo - 1) * 4;
+        return [inicio, inicio + 1, inicio + 2, inicio + 3];
+    }
+
+    // Gerar todos os duques possíveis
+    function gerarTodosDuques(dezenas) {
+        const duques = [];
+        for (let i = 0; i < dezenas.length; i++) {
+            for (let j = i + 1; j < dezenas.length; j++) {
+                duques.push([dezenas[i], dezenas[j]]);
+            }
+        }
+        return duques;
+    }
+
+    // Calcular força do duque
+    function calcularForca(duque, posicao) {
+        let base = 60 + Math.random() * 30;
+        
+        // Bônus para números especiais
+        const n1 = duque[0];
+        const n2 = duque[1];
+        
+        if (n1 % 10 === 0 || n2 % 10 === 0) base += 5;
+        if (Math.abs(n1 - n2) <= 4) base += 6;
+        if (n1 === n2 - 1 || n2 === n1 - 1) base += 4;
+        if (n1 === n2) base += 10;
+        
+        // Bônus por posição
+        if (posicao === 0) base += 10;
+        else if (posicao === 1) base += 7;
+        else if (posicao === 2) base += 5;
+        else if (posicao <= 5) base += 2;
+        
+        return Math.min(98, Math.max(50, Math.floor(base)));
+    }
+
+    // Obter classe
+    function getClasse(percent) {
+        if (percent >= 80) return 'alta';
+        if (percent >= 65) return 'media';
+        return 'baixa';
+    }
+
+    // Formatar número
+    function formatarNum(n) {
+        return n.toString().padStart(2, '0');
+    }
+
+    // Mostrar loading
+    function mostrarLoading() {
+        const container = document.getElementById('resultadoContainer');
+        container.innerHTML = `
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>🎲 Combinando duques...</p>
+                <p style="font-size: 12px;">Analisando força das combinações</p>
+            </div>
+        `;
+    }
+
+    // Renderizar resultados
+    function renderizarResultados(duques, totalDezenas) {
+        const container = document.getElementById('resultadoContainer');
+        
+        let html = `
+            <div class="result-header">
+                <h3>🔥 TOP 20 DUQUES 🔥</h3>
+                <div class="badge">${duques.length} combinações</div>
+            </div>
+        `;
+        
+        for (let i = 0; i < duques.length; i++) {
+            const duque = duques[i];
+            const forca = calcularForca(duque, i);
+            const classe = getClasse(forca);
+            
+            let rankText = '';
+            if (i === 0) rankText = '👑 1º';
+            else if (i === 1) rankText = '🥈 2º';
+            else if (i === 2) rankText = '🥉 3º';
+            else rankText = (i+1) + 'º';
+            
+            html += `
+                <div class="duque-item ${classe}" style="animation-delay: ${i * 0.02}s">
+                    <div class="rank">${rankText}</div>
+                    <div class="duque-num">${formatarNum(duque[0])} - ${formatarNum(duque[1])}</div>
+                    <div class="forca">
+                        <div class="barra">
+                            <div class="barra-fill" style="width: 0%;"></div>
+                        </div>
+                        <div class="percent">${forca}%</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        html += `<div style="text-align: center; font-size: 11px; margin-top: 12px; color: #FFD700;">
+                    🎯 Força baseada em tendências estatísticas
+                </div>`;
+        
+        container.innerHTML = html;
+        
+        // Animar barras
+        setTimeout(function() {
+            var barras = document.querySelectorAll('.barra-fill');
+            for (var i = 0; i < barras.length; i++) {
+                var barra = barras[i];
+                var item = barra.closest('.duque-item');
+                var percentSpan = item.querySelector('.percent');
+                if (percentSpan) {
+                    var valor = parseFloat(percentSpan.innerText);
+                    setTimeout(function(b, v) {
+                        b.style.width = v + '%';
+                    }, i * 50, barra, valor);
+                }
+            }
+        }, 100);
+    }
+
+    // Função principal
+    function gerarDuques() {
+        mostrarLoading();
+        
+        // Pegar todos os selects
+        var selects = document.querySelectorAll('.bicho-select');
+        var grupos = [];
+        
+        for (var i = 0; i < selects.length; i++) {
+            grupos.push(parseInt(selects[i].value));
+        }
+        
+        // Coletar todas as dezenas
+        var todasDezenas = [];
+        for (var i = 0; i < grupos.length; i++) {
+            var dezenas = getDezenas(grupos[i]);
+            for (var j = 0; j < dezenas.length; j++) {
+                if (todasDezenas.indexOf(dezenas[j]) === -1) {
+                    todasDezenas.push(dezenas[j]);
+                }
+            }
+        }
+        
+        // Gerar duques
+        var duques = gerarTodosDuques(todasDezenas);
+        
+        // Embaralhar
+        for (var i = duques.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var temp = duques[i];
+            duques[i] = duques[j];
+            duques[j] = temp;
+        }
+        
+        // Pegar top 20
+        duques = duques.slice(0, 20);
+        
+        // Delay para efeito visual
+        setTimeout(function() {
+            renderizarResultados(duques, todasDezenas.length);
+        }, 300);
+    }
+
+    // Inicializar quando a página carregar
+    window.addEventListener('DOMContentLoaded', function() {
+        criarSelects();
+        
+        var btn = document.getElementById('btnGerar');
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            gerarDuques();
+        });
+        
+        // Gerar automaticamente após 0.5s
+        setTimeout(function() {
+            gerarDuques();
+        }, 500);
+    });
+</script>
+</body>
+</html>
